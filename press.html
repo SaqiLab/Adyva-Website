@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Press — Adyva Books &amp; KDP</title>
+  <meta name="description" content="Adyva Press: short, intentional books available as digital downloads and via Amazon KDP.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ── Press page ── */
+    .page-hero {
+      padding-top: var(--sp-24);
+      padding-bottom: var(--sp-16);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .books-section { padding-block: var(--sp-24); }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: var(--sp-8);
+      margin-top: var(--sp-12);
+    }
+    /* Book card */
+    .book-card {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: box-shadow var(--duration) var(--ease),
+                  border-color var(--duration) var(--ease);
+    }
+    .book-card:hover {
+      border-color: var(--border);
+      box-shadow: var(--shadow-1);
+    }
+    .book-cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-4);
+      min-height: 200px;
+    }
+    .book-cover-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: var(--text-sm);
+      color: #F0EDE6;
+      text-align: center;
+      line-height: var(--leading-snug);
+    }
+    .book-cover-accent {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--clay);
+      margin-top: var(--sp-3);
+    }
+    .cover-slate { background: #2C3440; }
+    .cover-teal  { background: #0D4F56; }
+    .cover-earth { background: #3D2B1F; }
+    .book-info {
+      padding: var(--sp-6);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-2);
+    }
+    .book-tag {
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-subtle);
+    }
+    .book-title { font-size: var(--text-lg); font-weight: 600; line-height: var(--leading-snug); color: var(--fg); }
+    .book-desc { font-size: var(--text-sm); color: var(--fg-muted); line-height: var(--leading-normal); flex: 1; }
+    .book-actions { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-3); }
+    .book-actions .btn { justify-content: center; font-size: var(--text-xs); padding: var(--sp-2) var(--sp-4); }
+    .kdp-badge { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--text-xs); color: var(--fg-muted); }
+    /* Manifesto */
+    .manifesto {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-16) var(--sp-12);
+      margin-top: var(--sp-16);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-12);
+      align-items: center;
+    }
+    .manifesto-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(var(--text-2xl), 3vw, var(--text-4xl));
+      line-height: var(--leading-snug);
+      color: var(--fg);
+    }
+    .manifesto-quote cite {
+      display: block;
+      margin-top: var(--sp-4);
+      font-size: var(--text-sm);
+      font-style: normal;
+      color: var(--fg-subtle);
+      font-family: var(--font-mono);
+    }
+    .manifesto-body { font-size: var(--text-base); color: var(--fg-muted); line-height: var(--leading-normal); }
+    .manifesto-body p + p { margin-top: var(--sp-4); }
+    /* Newsletter */
+    .newsletter {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-12);
+      margin-top: var(--sp-12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-8);
+      flex-wrap: wrap;
+    }
+    .newsletter-form { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+    .newsletter-form input[type="email"] {
+      padding: var(--sp-3) var(--sp-4);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font: var(--text-sm) / 1 var(--font-sans);
+      background: var(--bg-elevated);
+      color: var(--fg);
+      min-width: 240px;
+      outline: none;
+      transition: border-color var(--duration) var(--ease);
+    }
+    .newsletter-form input[type="email"]:focus { border-color: var(--clay); box-shadow: 0 0 0 2px var(--clay-soft); }
+    .newsletter-form input::placeholder { color: var(--fg-subtle); }
+
+    /* ── Sub-brand hero mark ── */
+    .subbrand-hero {
+      padding-top: var(--sp-24);
+      padding-bottom: var(--sp-8);
+    }
+    .subbrand-mark {
+      display: flex;
+      align-items: baseline;
+      gap: 0;
+      line-height: 1;
+      margin-bottom: var(--sp-10);
+    }
+    .subbrand-wordmark {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: var(--tr-display);
+      color: var(--fg-strong);
+      font-weight: var(--fw-regular);
+    }
+    .subbrand-dot {
+      display: inline-block;
+      width: clamp(8px, 1.2vw, 14px);
+      height: clamp(8px, 1.2vw, 14px);
+      border-radius: 50%;
+      background: var(--clay);
+      margin: 0 0.18em 0.1em;
+      flex-shrink: 0;
+      align-self: flex-end;
+      margin-bottom: 0.22em;
+    }
+    .subbrand-name {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2.2vw, 1.75rem);
+      font-weight: var(--fw-regular);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--fg-subtle);
+      align-self: flex-end;
+      padding-bottom: 0.12em;
+    }
+    .subbrand-rule {
+      border: none;
+      border-top: 1px solid var(--border-subtle);
+      margin-bottom: var(--sp-10);
+    }
+    @media (max-width: 768px) {
+      .book-card { grid-template-columns: 90px 1fr; }
+      .manifesto { grid-template-columns: 1fr; }
+      .newsletter { flex-direction: column; align-items: flex-start; }
+      .newsletter-form { width: 100%; }
+      .newsletter-form input[type="email"] { min-width: 0; flex: 1; }
+    }
+    @media (max-width: 480px) {
+      .book-card { grid-template-columns: 1fr; }
+      .book-cover { min-height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <header id="site-header"></header>
+
+  <!-- Hero -->
+  <section class="subbrand-hero" aria-labelledby="press-heading">
+    <div class="container">
+      <div class="subbrand-mark" aria-label="adyva Press">
+        <span class="subbrand-wordmark" aria-hidden="true">adyva</span>
+        <span class="subbrand-dot" aria-hidden="true"></span>
+        <span class="subbrand-name" aria-hidden="true">Press</span>
+      </div>
+      <hr class="subbrand-rule">
+      <h1 id="press-heading" class="section-title">Books &amp; KDP</h1>
+      <p class="section-subtitle">Short, intentional books that distil ideas worth sitting with — available digitally and via Amazon KDP.</p>
+    </div>
+  </section>
+
+  <!-- Books -->
+  <section class="books-section" aria-labelledby="books-heading">
+    <div class="container">
+      <p class="section-label">Library</p>
+      <h2 id="books-heading" class="section-title">Current titles</h2>
+
+      <div class="books-grid">
+
+        <!-- Book 1 -->
+        <article class="book-card">
+          <div class="book-cover cover-teal" aria-hidden="true">
+            <span class="book-cover-title">The Quiet&nbsp;System</span>
+            <div class="book-cover-accent"></div>
+          </div>
+          <div class="book-info">
+            <span class="book-tag">Productivity</span>
+            <h3 class="book-title">The Quiet System</h3>
+            <p class="book-desc">A short guide to building workflows that work in the background — less noise, more momentum.</p>
+            <div class="book-actions">
+              <a href="#" class="btn btn-primary">Download PDF — £6</a>
+              <a href="#" class="btn btn-ghost kdp-badge" aria-label="Read on Amazon Kindle">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 2h11A1.5 1.5 0 0 1 19 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-17A1.5 1.5 0 0 1 6.5 2Z"/></svg>
+                Also on Amazon KDP
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Book 2 -->
+        <article class="book-card">
+          <div class="book-cover cover-slate" aria-hidden="true">
+            <span class="book-cover-title">Think in&nbsp;Systems</span>
+            <div class="book-cover-accent"></div>
+          </div>
+          <div class="book-info">
+            <span class="book-tag">Thinking</span>
+            <h3 class="book-title">Think in Systems</h3>
+            <p class="book-desc">A concise primer on systems thinking for everyday decisions — personal and professional.</p>
+            <div class="book-actions">
+              <a href="#" class="btn btn-primary">Download PDF — £6</a>
+              <a href="#" class="btn btn-ghost kdp-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 2h11A1.5 1.5 0 0 1 19 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-17A1.5 1.5 0 0 1 6.5 2Z"/></svg>
+                Also on Amazon KDP
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Book 3 -->
+        <article class="book-card">
+          <div class="book-cover cover-earth" aria-hidden="true">
+            <span class="book-cover-title">The Slow&nbsp;Launch</span>
+            <div class="book-cover-accent"></div>
+          </div>
+          <div class="book-info">
+            <span class="book-tag">Business</span>
+            <h3 class="book-title">The Slow Launch</h3>
+            <p class="book-desc">Why the best products take time — and how to use that time deliberately without losing momentum.</p>
+            <div class="book-actions">
+              <a href="#" class="btn btn-primary">Download PDF — £8</a>
+              <a href="#" class="btn btn-ghost kdp-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 2h11A1.5 1.5 0 0 1 19 3.5v17a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20.5v-17A1.5 1.5 0 0 1 6.5 2Z"/></svg>
+                Also on Amazon KDP
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Coming soon -->
+        <article class="book-card" style="opacity:.55;">
+          <div class="book-cover" style="background:var(--border);" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <circle cx="16" cy="16" r="12" stroke="white" stroke-width="1.5" stroke-dasharray="4 3" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="book-info">
+            <span class="book-tag" style="color:var(--fg-muted)">Coming soon</span>
+            <h3 class="book-title">Untitled No.4</h3>
+            <p class="book-desc">The next Adyva Press title is in progress. Join the list to be first to know.</p>
+            <div class="book-actions">
+              <button class="btn btn-ghost" disabled>In progress</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Manifesto -->
+      <div class="manifesto" role="complementary" aria-label="Press philosophy">
+        <blockquote class="manifesto-quote">
+          "Short books are not lesser books — they are braver ones."
+          <cite>— Adyva Press</cite>
+        </blockquote>
+        <div class="manifesto-body">
+          <p>Every Adyva Press title is written to be read in a single sitting — not because the ideas are shallow, but because we respect your attention.</p>
+          <p>No filler. No padding. Just the idea, as clearly as we can make it.</p>
+          <p>All titles are available as DRM-free PDF downloads and as print-on-demand paperbacks via Amazon KDP.</p>
+        </div>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="newsletter" role="complementary" aria-labelledby="newsletter-heading">
+        <div>
+          <h2 id="newsletter-heading" style="font-size:var(--text-xl);font-weight:600;margin-bottom:var(--sp-1);">New title notifications</h2>
+          <p style="font-size:var(--text-sm);color:var(--fg-muted)">Be the first to hear about new releases. No spam, ever.</p>
+        </div>
+        <form class="newsletter-form" action="#" method="post" aria-label="Email sign-up">
+          <label for="email-input" class="visually-hidden">Your email address</label>
+          <input type="email" id="email-input" name="email" placeholder="you@example.com" required autocomplete="email">
+          <button type="submit" class="btn btn-primary">Notify me</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="site-footer"></div>
+
+  <style>
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <script src="js/components.js"></script>
+</body>
+</html>

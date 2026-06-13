@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adyva — Digital products, AI automations &amp; small books</title>
+  <meta name="description" content="Adyva creates digital products, business AI automations, and small books for curious people building intentional work.">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ── Home page ── */
+    .hero {
+      padding-top: var(--sp-32);
+      padding-bottom: var(--sp-24);
+    }
+    .hero-eyebrow {
+      font-size: var(--text-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-subtle);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      margin-bottom: var(--sp-6);
+    }
+    .hero-mark {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(5rem, 18vw, 13rem);
+      line-height: 0.9;
+      color: var(--fg);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.1em;
+    }
+    .hero-mark .accent-dot {
+      width: clamp(12px, 2vw, 26px);
+      height: clamp(12px, 2vw, 26px);
+      border-radius: 50%;
+      background: var(--clay);
+      flex-shrink: 0;
+      margin-top: 0.2em;
+      transition: background var(--duration) var(--ease);
+    }
+    .hero-sub {
+      margin-top: var(--sp-8);
+      font-size: clamp(var(--text-lg), 2.2vw, var(--text-2xl));
+      color: var(--fg-muted);
+      max-width: 520px;
+      line-height: var(--leading-snug);
+    }
+    .hero-cta {
+      margin-top: var(--sp-10);
+      display: flex;
+      gap: var(--sp-4);
+      flex-wrap: wrap;
+    }
+    /* Pillars */
+    .pillars {
+      padding-block: var(--sp-24);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-4);
+      margin-top: var(--sp-12);
+    }
+    .pillar {
+      padding: var(--sp-8);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+      transition: background var(--duration) var(--ease),
+                  border-color var(--duration) var(--ease),
+                  box-shadow var(--duration) var(--ease);
+    }
+    .pillar:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      box-shadow: var(--shadow-1);
+    }
+    .pillar-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fg-muted);   /* icons in fg-muted, not accent */
+    }
+    .pillar-label {
+      font-size: var(--text-xs);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--fg-subtle);
+      font-family: var(--font-mono);
+    }
+    .pillar-name {
+      font-size: var(--text-xl);
+      font-weight: 600;
+      line-height: var(--leading-tight);
+      color: var(--fg);
+    }
+    .pillar-desc {
+      font-size: var(--text-sm);
+      color: var(--fg-muted);
+      line-height: var(--leading-normal);
+      flex: 1;
+    }
+    .pillar-link {
+      font-size: var(--text-sm);
+      color: var(--fg-muted);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-1);
+      transition: color var(--duration) var(--ease);
+    }
+    .pillar-link:hover { color: var(--fg); }
+    /* About */
+    .about-strip {
+      padding-block: var(--sp-24);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .about-strip .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-16);
+      align-items: center;
+    }
+    .about-body {
+      font-size: var(--text-lg);
+      color: var(--fg-muted);
+      line-height: var(--leading-normal);
+    }
+    .about-body p + p { margin-top: var(--sp-4); }
+
+    @media (max-width: 768px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+      .about-strip .container { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <header id="site-header"></header>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <p class="hero-eyebrow">Design · Automate · Publish</p>
+      <h1 id="hero-heading" class="hero-mark">
+        adyva<span class="accent-dot" aria-hidden="true"></span>
+      </h1>
+      <p class="hero-sub">
+        Digital products, business AI&nbsp;automations, and small books
+        for people building intentional work.
+      </p>
+      <div class="hero-cta">
+        <a href="studio.html" class="btn btn-primary">Explore Studio</a>
+        <a href="lab.html" class="btn btn-ghost">Discover Lab</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section class="pillars" aria-labelledby="pillars-heading">
+    <div class="container">
+      <p class="section-label">What we do</p>
+      <h2 id="pillars-heading" class="section-title">Three ways to&nbsp;work with&nbsp;us</h2>
+      <div class="pillars-grid">
+
+        <!-- Studio -->
+        <article class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="3" y="3" width="6" height="6" rx="1.5" fill="currentColor"/>
+              <rect x="11" y="3" width="6" height="6" rx="1.5" fill="currentColor" opacity=".4"/>
+              <rect x="3" y="11" width="6" height="6" rx="1.5" fill="currentColor" opacity=".4"/>
+              <rect x="11" y="11" width="6" height="6" rx="1.5" fill="currentColor" opacity=".7"/>
+            </svg>
+          </div>
+          <p class="pillar-label">Studio</p>
+          <h3 class="pillar-name">Digital Products</h3>
+          <p class="pillar-desc">Templates, toolkits, and resources crafted to make your work sharper and your systems smarter.</p>
+          <a href="studio.html" class="pillar-link">
+            Browse Studio <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Lab -->
+        <article class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M7 3v6L3.5 15a1 1 0 0 0 .87 1.5h11.26A1 1 0 0 0 16.5 15L13 9V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 3h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="9" cy="13" r="1" fill="currentColor" opacity=".5"/>
+            </svg>
+          </div>
+          <p class="pillar-label">Lab</p>
+          <h3 class="pillar-name">Business AI Automations</h3>
+          <p class="pillar-desc">Bespoke AI workflows that remove friction, reclaim time, and keep your business moving without the overhead.</p>
+          <a href="lab.html" class="pillar-link">
+            Enter Lab <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <!-- Press -->
+        <article class="pillar">
+          <div class="pillar-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="4" y="2" width="12" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="pillar-label">Press</p>
+          <h3 class="pillar-name">Books &amp; KDP</h3>
+          <p class="pillar-desc">Short, intentional books — available digitally and via Amazon KDP — distilling ideas worth sitting with.</p>
+          <a href="press.html" class="pillar-link">
+            Visit Press <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About strip -->
+  <section class="about-strip" aria-labelledby="about-heading">
+    <div class="container">
+      <div>
+        <p class="section-label">About Adyva</p>
+        <h2 id="about-heading" class="section-title">Built for people<br>who think in&nbsp;systems</h2>
+      </div>
+      <div class="about-body">
+        <p>Adyva is a boutique creative studio at the intersection of design, technology, and the written word.</p>
+        <p>We build digital products that respect your time, automate the repetitive so you can focus on the meaningful, and publish ideas in the most direct form possible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="site-footer"></div>
+
+  <script src="js/components.js"></script>
+</body>
+</html>
